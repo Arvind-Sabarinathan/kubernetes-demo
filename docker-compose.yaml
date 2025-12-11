@@ -1,0 +1,12 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: node-api
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+    # no volumes in production
+    # no custom command, Dockerfile CMD will be used

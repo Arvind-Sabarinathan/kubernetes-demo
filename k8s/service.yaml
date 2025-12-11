@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubernetes-demo-api-service
+  labels:
+    app: kubernetes-demo-api
+spec:
+  selector:
+    app: kubernetes-demo-api # MATCHES deployment labels
+  ports:
+    - protocol: TCP
+      port: 3000 # service port
+      targetPort: 3000 # container port
+  type: NodePort # or LoadBalancer on cloud
